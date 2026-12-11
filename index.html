@@ -3,561 +3,451 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The ARC Field Guide</title>
-<meta name="claude:search" content="An unofficial student field guide to the Aztec Recreation Center gym at San Diego State. Visitors check usual hours, a floor guide color-coded like bumper plates, the day's track direction and a lap calculator. Dark gym-at-night look with an animated indoor running track.">
-<meta name="description" content="An unofficial student guide to SDSU's Aztec Recreation Center: hours, floor guide, track rules and a lap calculator.">
+<title>Built to Be Seen</title>
+<meta name="claude:search" content="A multimodal essay arguing that SDSU's Aztec Recreation Center gym shapes how students move, sound and behave through its design, soundscape, unwritten rules and official language. Readers scroll through sections with a building cross-section diagram, a sound ranking, a table of gym gestures and a works cited list. Dark gym-at-night look.">
+<meta name="description" content="A rhetorical analysis of SDSU's Aztec Recreation Center: how its design, sound, bodies and language shape the way students act.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600;800&display=swap">
 <style>
-/* Layout: the gym at night. Speckled rubber floor, wide athletic lettering, a scoreboard status bar,
-   an animated indoor track as the hero, and every zone color-coded like Olympic bumper plates. */
+/* VOICE: a student's essay with the confidence of a feature story.
+   IDEA: the gym at night, seen from the track above. Same identity as the ARC Field Guide.
+   PICTURE: a building cross-section with sightlines from the track down to the lifting floor.
+   COLOUR and TYPE: rubber-floor charcoal, bumper-plate colors as accents; wide Archivo, Barlow for reading.
+   LAYOUT: one reading column near 68 characters, figures breaking wider, hazard stripes between parts. */
 :root {
   color-scheme: dark;
-  --floor: #131417;
-  --panel: #1c1e22;
-  --panel-2: #24272c;
-  --board: #0a0a0b;
-  --ink: #f2f0ea;
-  --muted: #9a9ca2;
-  --line: #2e3137;
-  --track: #6b1f26;
-  /* Bumper plate colors: 25 kg red, 20 kg blue, 15 kg yellow, 10 kg green, 5 kg white */
-  --p25: #e0303a;
-  --p20: #2f6fd6;
-  --p15: #f4c430;
-  --p10: #2fae62;
-  --p5:  #e9e7e1;
+  --floor: #131417; --panel: #1c1e22; --panel-2: #24272c; --board: #0a0a0b;
+  --ink: #f2f0ea; --soft: #c9c8c2; --muted: #9a9ca2; --line: #2e3137; --track: #6b1f26;
+  --p25: #e0303a; --p20: #2f6fd6; --p15: #f4c430; --p10: #2fae62; --p5: #e9e7e1;
   --display: "Archivo", "Arial Black", Impact, sans-serif;
   --body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
 }
-
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
 body {
-  margin: 0; color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55;
+  margin: 0; color: var(--ink); font-family: var(--body); font-size: 18px; line-height: 1.68;
   background-color: var(--floor);
-  background-image:
-    radial-gradient(rgba(255,255,255,0.045) 1px, transparent 1.6px),
-    radial-gradient(rgba(244,196,48,0.05) 1px, transparent 1.6px),
-    radial-gradient(rgba(47,111,214,0.05) 1px, transparent 1.6px);
-  background-size: 7px 7px, 13px 13px, 17px 17px;
-  background-position: 0 0, 4px 6px, 9px 2px;
+  background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1.6px), radial-gradient(rgba(244,196,48,0.045) 1px, transparent 1.6px);
+  background-size: 7px 7px, 13px 13px; background-position: 0 0, 4px 6px;
+  overflow-x: clip;
 }
-.wrap { max-width: 1180px; margin: 0 auto;
-  padding-left: max(18px, env(safe-area-inset-left, 0px));
-  padding-right: max(18px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); }
+.col { max-width: 68ch; }
 a { color: var(--p15); text-underline-offset: 3px; }
-a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--p15); outline-offset: 3px; }
-h1, h2, h3 { font-family: var(--display); font-stretch: 125%; font-weight: 900; text-transform: uppercase; line-height: 0.92; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
-.kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-
-/* ---------- Hero ---------- */
-.hero { padding-block: 44px 40px; position: relative; overflow: hidden; }
-.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px;
-  background: repeating-linear-gradient(-45deg, var(--p15) 0 14px, var(--board) 14px 28px); }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 36px; align-items: center; }
-.hero h1 { font-size: clamp(64px, 11.5vw, 156px); }
-.hero h1 .solid { color: var(--ink); display: block; }
-.hero h1 .solid em { font-style: normal; color: var(--p25); }
-.hero h1 .outline { display: block; color: transparent; -webkit-text-stroke: 2px var(--ink); font-size: 0.56em; margin-top: 10px; letter-spacing: 0.01em; }
-.hero .kicker { margin-bottom: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
-.hero .kicker span { border: 1px solid var(--line); padding: 4px 9px; }
-.hero p.lede { max-width: 46ch; font-size: 19px; margin: 24px 0 0; color: var(--muted); }
-
-.track-wrap { position: relative; }
-.track-svg { width: 100%; height: auto; display: block; }
-.track-svg .surface { fill: none; stroke: var(--track); stroke-width: 58; }
-.track-svg .lane { fill: none; stroke: var(--ink); stroke-opacity: 0.5; stroke-width: 1.5; }
-.track-svg .infield { fill: var(--panel); }
-.track-svg .court { fill: none; stroke: var(--p15); stroke-opacity: 0.16; stroke-width: 2; }
-.track-svg .label-big { fill: var(--ink); font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: 34px; text-transform: uppercase; }
-.track-svg .label-sm { fill: var(--muted); font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; }
-.track-svg .runner-fast { fill: var(--p15); }
-.track-svg .runner-slow { fill: var(--p5); }
-.track-svg .chev { fill: var(--ink); fill-opacity: 0.55; }
-
-/* ---------- Scoreboard ---------- */
-.board { background: var(--board); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.board-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.cell { padding-block: 20px; padding-right: 18px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.cell + .cell { border-left: 1px solid var(--line); padding-left: 22px; }
-.led { font-family: var(--mono); font-weight: 800; font-size: clamp(24px, 3vw, 34px); line-height: 1; text-transform: uppercase; letter-spacing: 0.02em; display: inline-flex; align-items: center; gap: 12px; }
-.cell .sub { font-size: 15px; color: var(--muted); }
-.dot { width: 12px; height: 12px; border-radius: 50%; background: var(--muted); flex: none; }
-.is-open .dot { background: var(--p10); box-shadow: 0 0 10px var(--p10); }
-.is-open .led { color: var(--p10); }
-.is-closed .dot { background: var(--p25); box-shadow: 0 0 10px var(--p25); }
-.is-closed .led { color: var(--p25); }
-.led.amber { color: var(--p15); }
-
-/* ---------- Sections ---------- */
-section { padding-block: 64px; }
-section + section { border-top: 1px solid var(--line); }
-.sec-head { display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; }
-.sec-head h2 { font-size: clamp(40px, 7vw, 76px); }
-
-/* Figures */
-.figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-.fig { padding-top: 14px; border-top: 6px solid var(--c); display: flex; flex-direction: column; gap: 6px; }
-.fig b { font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: clamp(40px, 5.6vw, 66px); line-height: 0.9; }
-.fig span { font-size: 15px; color: var(--muted); }
-
-/* Plate icon */
-.plate { --c: var(--p25); width: 40px; height: 40px; border-radius: 50%; flex: none;
-  background: radial-gradient(circle, var(--floor) 0 15%, #c9c9c9 16% 21%, var(--c) 22% 74%, color-mix(in srgb, var(--c) 65%, #000) 75% 100%);
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 50%, #000); }
-.legend { display: flex; flex-wrap: wrap; gap: 14px 22px; margin-bottom: 30px; }
-.legend div { display: flex; align-items: center; gap: 10px; font-size: 15px; }
-.legend .plate { width: 28px; height: 28px; }
-.legend b { font-family: var(--mono); font-size: 13px; font-weight: 600; }
-
-/* Zones */
-.levels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
-.level-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
-.level-title h3 { font-size: 34px; }
-.zone { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding-block: 16px; border-bottom: 1px solid var(--line); align-items: start; }
-.zone strong { display: block; font-family: var(--display); font-stretch: 110%; font-weight: 700; font-size: 19px; text-transform: uppercase; letter-spacing: 0.01em; }
-.zone p { margin: 3px 0 0; color: var(--muted); font-size: 16px; }
-.brands { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.brands span.b { font-family: var(--mono); font-size: 13px; padding: 5px 11px; background: var(--panel-2); color: var(--ink); }
-
-/* Hours */
-.table-scroll { overflow-x: auto; background: var(--board); border: 1px solid var(--line); }
-table { border-collapse: collapse; width: 100%; min-width: 680px; font-variant-numeric: tabular-nums; }
-th, td { text-align: left; padding: 15px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
-tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
-thead th { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); font-weight: 600; }
-tbody th { font-family: var(--display); font-stretch: 110%; font-weight: 700; text-transform: uppercase; font-size: 15px; }
-td { font-family: var(--mono); font-size: 14px; color: var(--ink); }
-td.closed { color: var(--muted); }
-.today { background: var(--p15); color: var(--board) !important; font-weight: 800; }
-.note { font-size: 15px; color: var(--muted); margin-top: 16px; max-width: 70ch; }
-
-/* Track section */
-.track-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 44px; align-items: start; }
-.rotation { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
-.rotation div { padding: 14px 4px; text-align: center; display: flex; flex-direction: column; gap: 8px; background: var(--panel); }
-.rotation .d { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: 0.08em; }
-.rotation .a { font-family: var(--mono); font-size: 26px; line-height: 1; }
-.rotation .today-cell { background: var(--p15); color: var(--board); }
-.rotation .today-cell .d { color: var(--board); font-weight: 800; }
-.lanes-key { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 18px; border: 1px solid var(--line); }
-.lanes-key div { padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; }
-.lanes-key div + div { border-left: 1px dashed var(--line); }
-.lanes-key b { font-family: var(--display); font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 18px; }
-.lanes-key span { font-size: 14px; color: var(--muted); }
-.rules { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
-.rules li { padding-left: 26px; position: relative; font-size: 16px; }
-.rules li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 14px; height: 6px; background: repeating-linear-gradient(-45deg, var(--p15) 0 3px, transparent 3px 6px); }
-
-.calc { background: var(--panel); padding: 28px; position: relative; }
-.calc::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 8px; background: linear-gradient(90deg, var(--p25) 0 20%, var(--p20) 20% 40%, var(--p15) 40% 60%, var(--p10) 60% 80%, var(--p5) 80% 100%); }
-.calc h3 { font-size: 32px; margin-top: 8px; }
-.calc .row { display: flex; gap: 14px; align-items: end; flex-wrap: wrap; margin-top: 18px; }
-.calc label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--muted); }
-.calc input { font-family: var(--mono); font-weight: 800; font-size: 24px; width: 7ch; padding: 9px 11px; border: 2px solid var(--ink); background: var(--board); color: var(--ink); border-radius: 0; }
-.presets { display: flex; gap: 6px; flex-wrap: wrap; }
-.presets button { font-family: var(--mono); font-size: 13px; font-weight: 600; padding: 11px 13px; border: 1px solid var(--line); background: var(--board); color: var(--ink); cursor: pointer; border-radius: 0; transition: background .15s, color .15s; }
-.presets button:hover { background: var(--ink); color: var(--board); }
-.result { margin-top: 24px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.result b { font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: clamp(72px, 10vw, 104px); line-height: 0.85; color: var(--p15); font-variant-numeric: tabular-nums; }
-.result span { font-size: 16px; color: var(--muted); }
-.ticks { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 18px; align-items: flex-end; min-height: 26px; }
-.ticks i { width: 5px; height: 16px; background: var(--ink); opacity: 0.8; }
-.ticks i.mile { height: 26px; background: var(--p15); opacity: 1; margin-right: 6px; }
-.ticks .more { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-left: 6px; }
-
-/* Membership + timeline */
-.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
-.two h3 { font-size: 34px; margin-bottom: 16px; }
-.two p { margin: 0 0 14px; max-width: 58ch; }
-.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 14px; }
-.steps li { counter-increment: s; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: center; }
-.steps li::before { content: counter(s); font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: 20px; width: 36px; height: 36px; display: grid; place-items: center; background: var(--p25); color: var(--ink); }
-.timeline { margin: 0; padding: 0; list-style: none; }
-.timeline li { display: grid; grid-template-columns: 5.2ch minmax(0, 1fr); gap: 16px; padding-block: 14px; border-bottom: 1px solid var(--line); align-items: baseline; }
-.timeline li span { font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: 28px; line-height: 1; color: transparent; -webkit-text-stroke: 1.2px var(--p15); }
-.timeline li:last-child span { color: var(--p15); }
-
-/* Visit */
-.visit { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
-.visit h3 { font-size: 22px; margin-bottom: 10px; }
-.visit p { margin: 0; color: var(--muted); font-size: 16px; }
-.visit .addr { color: var(--ink); font-size: 19px; font-weight: 600; }
-.copy { margin-top: 12px; font-family: var(--mono); font-size: 12px; font-weight: 600; padding: 9px 12px; border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
-.copy:hover { background: var(--ink); color: var(--board); }
-
-footer { padding-block: 36px 56px; font-size: 14px; color: var(--muted); border-top: 10px solid; border-image: repeating-linear-gradient(-45deg, var(--p15) 0 14px, var(--board) 14px 28px) 10; }
-footer p { margin: 0; max-width: 75ch; }
-
+a:focus-visible { outline: 3px solid var(--p15); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); font-stretch: 125%; font-weight: 900; text-transform: uppercase; line-height: 0.95; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+p { margin: 0 0 1.1em; }
+.small { font-size: 14px; color: var(--muted); }
+.stripe { height: 10px; background: repeating-linear-gradient(-45deg, var(--p15) 0 14px, var(--board) 14px 28px); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 @media (max-width: 860px) {
-  .hero-grid, .levels, .track-grid, .two, .visit { grid-template-columns: minmax(0, 1fr); }
-  .board-grid { grid-template-columns: minmax(0, 1fr); }
-  .cell + .cell { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
-  .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 26px; }
-  .rotation .a { font-size: 20px; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .is-open .dot { animation: blink 2s steps(2, jump-none) infinite; }
-  @keyframes blink { 50% { opacity: 0.35; } }
+  .hero-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .lenses, .facts { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .tl { grid-template-columns: minmax(0, 1fr) !important; border-top: 0 !important; border-left: 2px solid var(--ink); padding-left: 18px !important; gap: 14px !important; }
+  .tl li { padding: 0 !important; }
+  .tl li::before { top: 6px !important; left: -26px !important; }
 }
 </style>
 </head>
 <body>
+<style>
+.tabs { background: var(--board); border-bottom: 1px solid var(--line); position: relative; z-index: 2; }
+.tabs-in { display: flex; flex-wrap: wrap; align-items: stretch; gap: 2px 4px; }
+.tabs .site { margin-right: auto; align-self: center; font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); padding-block: 12px; }
+.tabs a { display: flex; align-items: center; min-height: 48px; padding: 0 16px; color: var(--muted); text-decoration: none; font-family: var(--display); font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 14px; letter-spacing: 0.03em; border-bottom: 4px solid transparent; }
+.tabs a:hover { color: var(--ink); }
+.tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--p15); }
+@media (max-width: 600px) { .tabs .site, .tabs .long { display: none; } .tabs-in { flex-wrap: nowrap; } .tabs a { padding: 0 12px; } .tabs a:first-of-type { padding-left: 0; } }
+</style>
+<nav class="tabs" aria-label="Site pages">
+  <div class="wrap tabs-in">
+    <span class="site">The ARC Project</span>
+    <a href="index.html" aria-current="page">Essay<span class="long">: Built to Be Seen</span></a>
+    <a href="field-guide.html">ARC Field Guide</a>
+  </div>
+</nav>
 
+<style>
+.hero { padding-block: 40px 44px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 40px; align-items: center; }
+.byline { font-size: 15px; color: var(--muted); margin-bottom: 18px; }
+.hero h1 { font-size: clamp(58px, 9.5vw, 132px); }
+.hero h1 span { display: block; color: transparent; -webkit-text-stroke: 2px var(--ink); }
+.hero .dek { font-size: 20px; color: var(--soft); max-width: 40ch; margin-top: 22px; }
+.xsec { width: 100%; height: auto; display: block; }
+.xsec .wall { stroke: var(--muted); stroke-width: 2; fill: none; }
+.xsec .slab { fill: var(--track); }
+.xsec .floorfill { fill: var(--panel-2); }
+.xsec .person { stroke: var(--ink); stroke-width: 3; fill: none; stroke-linecap: round; }
+.xsec .head { fill: var(--ink); }
+.xsec .bar { stroke: #cfcfcf; stroke-width: 4; stroke-linecap: round; }
+.xsec .sight { stroke: var(--p15); stroke-width: 1.6; stroke-dasharray: 6 6; fill: none; }
+.xsec .lbl { fill: var(--muted); font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em; }
+.xsec .lbl-y { fill: var(--p15); font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em; }
+.cap { font-size: 14px; color: var(--muted); margin-top: 10px; }
+@media (prefers-reduced-motion: no-preference) {
+  .xsec .sight { animation: march 1.6s linear infinite; }
+  @keyframes march { to { stroke-dashoffset: -24; } }
+}
+</style>
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="kicker"><span>SDSU</span><span>Aztec Recreation Center</span><span>Est. 1997</span></div>
-      <h1><span class="solid">The <em>ARC</em></span><span class="outline">Field Guide</span></h1>
-      <p class="lede">When it's open, where the racks are, which way the track runs today, and how many laps make your mile.</p>
+      <div class="byline">Jaden David · AAS 150 · Professor Bui · Project 2</div>
+      <h1>Built to Be<span>Seen</span></h1>
+      <p class="dek">How the Aztec Recreation Center teaches SDSU students how to move, how loud to be, and where they belong.</p>
     </div>
-    <div class="track-wrap">
-      <svg class="track-svg" id="trackSvg" viewBox="0 0 600 320" role="img" aria-labelledby="trackTitle">
-        <title id="trackTitle">The ARC indoor track, with runners moving in today's direction</title>
-        <defs>
-          <path id="laneFast" d="M160,51 H440 A109,109 0 0 1 440,269 H160 A109,109 0 0 1 160,51 Z"/>
-          <path id="laneSlow" d="M160,9 H440 A151,151 0 0 1 440,311 H160 A151,151 0 0 1 160,9 Z"/>
-        </defs>
-        <path class="infield" d="M160,58 H440 A102,102 0 0 1 440,262 H160 A102,102 0 0 1 160,58 Z"/>
-        <rect class="court" x="200" y="100" width="200" height="120"/>
-        <line class="court" x1="300" y1="100" x2="300" y2="220"/>
-        <circle class="court" cx="300" cy="160" r="22"/>
-        <path class="surface" d="M160,30 H440 A130,130 0 0 1 440,290 H160 A130,130 0 0 1 160,30 Z"/>
-        <path class="lane" d="M160,58 H440 A102,102 0 0 1 440,262 H160 A102,102 0 0 1 160,58 Z"/>
-        <path class="lane" d="M160,44 H440 A116,116 0 0 1 440,276 H160 A116,116 0 0 1 160,44 Z"/>
-        <path class="lane" d="M160,30 H440 A130,130 0 0 1 440,290 H160 A130,130 0 0 1 160,30 Z"/>
-        <path class="lane" d="M160,16 H440 A144,144 0 0 1 440,304 H160 A144,144 0 0 1 160,16 Z"/>
-        <path class="lane" d="M160,2 H440 A158,158 0 0 1 440,318 H160 A158,158 0 0 1 160,2 Z"/>
-        <g id="chevrons"></g>
-        <text class="label-sm" x="300" y="128" text-anchor="middle">TODAY · 1/8 MI LAP</text>
-        <text class="label-big" id="svgDir" x="300" y="178" text-anchor="middle">CLOCKWISE</text>
-        <text class="label-sm" x="300" y="206" text-anchor="middle">FAST IN · WALK OUT</text>
-        <circle class="runner-fast" r="8">
-          <animateMotion id="mFast" dur="7s" repeatCount="indefinite" rotate="auto"><mpath href="#laneFast"/></animateMotion>
-        </circle>
-        <circle class="runner-slow" r="6">
-          <animateMotion id="mSlow" dur="19s" repeatCount="indefinite"><mpath href="#laneSlow"/></animateMotion>
-        </circle>
+    <figure style="margin:0">
+      <svg class="xsec" viewBox="0 0 800 420" role="img" aria-labelledby="xsecT">
+        <title id="xsecT">Cross-section of the ARC: runners on the Level 2 track look down on lifters on the Level 1 weight floor</title>
+        <rect class="floorfill" x="20" y="370" width="760" height="14"/>
+        <line class="wall" x1="20" y1="60" x2="780" y2="60"/>
+        <line class="wall" x1="20" y1="60" x2="20" y2="370"/>
+        <line class="wall" x1="780" y1="60" x2="780" y2="370"/>
+        <rect class="slab" x="20" y="210" width="230" height="14"/>
+        <rect class="slab" x="550" y="210" width="230" height="14"/>
+        <line class="wall" x1="250" y1="186" x2="250" y2="210"/>
+        <line class="wall" x1="550" y1="186" x2="550" y2="210"/>
+        <text class="lbl-y" x="400" y="110" text-anchor="middle">SIGHTLINES FROM THE TRACK</text>
+        <path class="sight" d="M90,168 L400,296"/>
+        <path class="sight" d="M180,168 L296,296"/>
+        <path class="sight" d="M620,168 L504,296"/>
+        <path class="sight" d="M710,168 L400,296"/>
+        <g id="runners"></g>
+        <g id="lifters"></g>
+        <text class="lbl" x="32" y="248">LEVEL 2 · TRACK</text>
+        <text class="lbl" x="768" y="248" text-anchor="end">LEVEL 2 · TRACK</text>
+        <text class="lbl" x="400" y="404" text-anchor="middle">LEVEL 1 · WEIGHT FLOOR</text>
+        <text class="lbl" x="32" y="356">ENTRANCE →</text>
       </svg>
-    </div>
+      <figcaption class="cap">Figure 1. Schematic cross-section, not to scale. The track on Level 2 looks down on the lifting floor, and the weight room is the first space past the entrance.</figcaption>
+    </figure>
   </div>
 </header>
+<div class="stripe"></div>
 
-<div class="board">
-  <div class="wrap board-grid" aria-live="polite">
-    <div class="cell" id="openBox">
-      <span class="kicker">Right now</span>
-      <span class="led"><span class="dot"></span><span id="openText">Checking</span></span>
-      <span class="sub" id="openSub">Using Pacific time</span>
-    </div>
-    <div class="cell">
-      <span class="kicker">Today's usual hours</span>
-      <span class="led amber" id="todayHours">5:30A–1A</span>
-      <span class="sub" id="todayName">Main building</span>
-    </div>
-    <div class="cell">
-      <span class="kicker">Track direction</span>
-      <span class="led amber"><span id="trackArrow">↻</span><span id="trackDir">Clockwise</span></span>
-      <span class="sub">Rotates daily</span>
-    </div>
-  </div>
-</div>
-
-<section>
+<style>
+.toc { background: var(--board); border-bottom: 1px solid var(--line); }
+.toc .wrap { display: flex; flex-wrap: wrap; gap: 6px 22px; padding-block: 14px; }
+.toc a { color: var(--soft); text-decoration: none; font-size: 15px; font-weight: 500; }
+.toc a:hover { color: var(--p15); }
+</style>
+<nav class="toc" aria-label="Sections">
   <div class="wrap">
-    <div class="figures">
-      <div class="fig" style="--c: var(--p25)"><b>134K</b><span>square feet after the 2022 renovation</span></div>
-      <div class="fig" style="--c: var(--p20)"><b>6</b><span>gymnasium courts</span></div>
-      <div class="fig" style="--c: var(--p15)"><b>5</b><span>fitness studios</span></div>
-      <div class="fig" style="--c: var(--p10)"><b>6,000+</b><span>daily visits in 2022–23</span></div>
+    <a href="#intro">Introduction</a><a href="#approach">Approach</a><a href="#place">The place</a><a href="#design">Design</a><a href="#sound">Sound</a><a href="#bodies">Bodies</a><a href="#language">Language and power</a><a href="#conclusion">Conclusion</a><a href="#works">Works cited</a>
+  </div>
+</nav>
+
+<style>
+section { padding-block: 60px; }
+section + section { border-top: 1px solid var(--line); }
+.sec-label { font-size: 15px; color: var(--p15); font-weight: 600; margin-bottom: 10px; }
+section h2 { font-size: clamp(34px, 5.6vw, 58px); margin-bottom: 28px; }
+.thesis { background: var(--panel); padding: 22px 24px; margin: 26px 0; border-top: 6px solid var(--p25); max-width: 68ch; }
+.thesis b { display: block; font-family: var(--display); font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 15px; letter-spacing: 0.02em; color: var(--p25); margin-bottom: 6px; }
+.thesis p { margin: 0; font-size: 19px; }
+.lenses { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 30px 0 6px; }
+.lens { background: var(--panel); padding: 16px; border-top: 5px solid var(--c); }
+.lens b { font-family: var(--display); font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 17px; display: block; }
+.lens span { font-size: 15px; color: var(--muted); line-height: 1.45; display: block; margin-top: 4px; }
+</style>
+<style>
+.photo { margin: 30px 0 10px; max-width: 980px; }
+.vid { position: relative; aspect-ratio: 16 / 9; max-width: 820px; background: var(--panel); border: 1px solid var(--line); }
+.vid iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.photo img { display: block; width: 100%; height: auto; aspect-ratio: 1000 / 350; object-fit: cover; background: var(--panel); border: 1px solid var(--line); }
+</style>
+<section id="intro">
+  <div class="wrap">
+    <div class="sec-label">Introduction</div>
+    <h2>A workout with an audience</h2>
+    <div class="col">
+      <p>At six on a weekday evening, the Aztec Recreation Center sounds like a construction site with a DJ. Plates slam onto rubber floors, a hip-hop playlist pushes through the speakers, and someone finishing a heavy lift lets out a yell that carries across the room. Upstairs, runners circle the indoor track and look down on all of it. More than 6,000 people pass through the ARC's turnstiles on an average day, which makes it one of the busiest buildings at San Diego State (Aztec Recreation, <i>Annual Report 2022–2023</i>). Most of them think of it as a place to get a workout in. I think it is also a place that teaches people how to act.</p>
+      <p>After a $61 million expansion finished in 2022, the ARC presents itself as an inclusive wellness space for every SDSU student. Its planners wanted it to be "inclusive for students of all backgrounds and inviting to non-traditional recreation center users" ("Aztec Recreation Center Expansion"). That goal is real, and parts of the building achieve it. But the experience of being inside tells a more complicated story.</p>
+    </div>
+    <div class="thesis">
+      <b>Argument</b>
+      <p>The ARC's design, soundscape and everyday culture turn exercise into a performance that is always being watched. They reward loud displays of strength and quietly sort bodies into the spaces where they are expected to belong. In this way the ARC shapes rhetorical potential by teaching students how to move, how loud to be, and which parts of the building are theirs.</p>
+    </div>
+    <div class="col">
+      <p>I begin by explaining how I studied the ARC, then describe its history and how it works day to day. The main part of this project analyzes four elements of the place: its spatial design, its sound, the bodies that use it, and the language it uses to describe itself. I end by explaining why reading a gym this way matters for anyone who uses or designs a public space.</p>
     </div>
   </div>
 </section>
 
-<section id="zones">
+<section id="approach">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="kicker">Walk-in order from the main entrance</span>
-      <h2>Inside the building</h2>
+    <div class="sec-label">Approach</div>
+    <h2>Reading the ARC as an ecology</h2>
+    <div class="col">
+      <p>My approach comes from Jenny Edbauer's idea of rhetorical ecologies. Edbauer argues that rhetoric does not happen in a single, closed situation made of a speaker, an audience and a message. Instead, rhetorical situations operate within "a network of lived practical consciousness or structures of feeling" (Edbauer 5). Applied to a place, this means the ARC's rhetoric does not live in one sign or one rule. It comes from many things working together: walls and sightlines, music and noise, posted policies, and thousands of people who bring their own habits and insecurities through the door.</p>
+      <p>To study that ecology, I visited the ARC as both a researcher and a regular member. Over the semester I wrote journal entries through five lenses from class: culture, embodiment, spatial design, sound and power. I spent a weekday evening listening to the weight room&#39;s soundscape and wrote about my reaction to it. I also read the ARC's own materials, including its website, facility rules and annual reports, along with news coverage and research on campus recreation. This combination let me compare what the ARC says about itself with what it actually feels like to be inside. Because I lift there, I am part of the ecology I am analyzing. I treat that as evidence, since my own reactions show how the place acts on a body.</p>
     </div>
-    <div class="legend" aria-label="Zone color key">
-      <div><span class="plate" style="--c: var(--p25)"></span><span><b>25 kg red</b> · strength</span></div>
-      <div><span class="plate" style="--c: var(--p20)"></span><span><b>20 kg blue</b> · Olympic lifting</span></div>
-      <div><span class="plate" style="--c: var(--p15)"></span><span><b>15 kg yellow</b> · courts &amp; climbing</span></div>
-      <div><span class="plate" style="--c: var(--p10)"></span><span><b>10 kg green</b> · cardio &amp; track</span></div>
-      <div><span class="plate" style="--c: var(--p5)"></span><span><b>5 kg white</b> · studios &amp; recovery</span></div>
-    </div>
-    <div class="levels">
-      <div>
-        <div class="level-title"><h3>Level 1</h3><span class="kicker">Ground floor</span></div>
-        <div class="zone"><span class="plate" style="--c: var(--p25)"></span><div><strong>Main weight room</strong><p>Straight ahead from the entrance. Selectorized machines, plate-loaded gear, dumbbells, benches and functional trainers.</p></div></div>
-        <div class="zone"><span class="plate" style="--c: var(--p15)"></span><div><strong>Climbing &amp; bouldering</strong><p>On your right just past the weight area. Staffed by Aztec Adventures with its own hours.</p></div></div>
-        <div class="zone"><span class="plate" style="--c: var(--p20)"></span><div><strong>Olympic Lifting North &amp; South</strong><p>Platforms and bumper setups for cleans, snatches and heavy barbell work.</p></div></div>
-        <div class="zone"><span class="plate" style="--c: var(--p15)"></span><div><strong>Six gym courts</strong><p>South Court first on the right, then Courts 1–4 and Court 163 at the far end. Basketball, volleyball and multi-use.</p></div></div>
-        <div class="zone"><span class="plate" style="--c: var(--p5)"></span><div><strong>Fitness studios</strong><p>McKenzie Studio sits past the stairs and locker rooms on the left. Cycling, yoga, boxing fitness and more run here.</p></div></div>
-        <div class="zone"><span class="plate" style="--c: var(--p5)"></span><div><strong>Locker rooms</strong><p>Includes gender-neutral locker, shower and restroom spaces.</p></div></div>
-      </div>
-      <div>
-        <div class="level-title"><h3>Level 2</h3><span class="kicker">Upper floor</span></div>
-        <div class="zone"><span class="plate" style="--c: var(--p10)"></span><div><strong>Indoor track</strong><p>1/8 mile around, with views over campus and the courts below. Direction flips by day.</p></div></div>
-        <div class="zone"><span class="plate" style="--c: var(--p10)"></span><div><strong>Cardio floor</strong><p>Ellipticals and cardio machines along the track.</p></div></div>
-        <div class="zone"><span class="plate" style="--c: var(--p25)"></span><div><strong>More strength equipment</strong><p>Resistance machines and free weights continue on this floor.</p></div></div>
-        <div class="level-title" style="margin-top:34px;"><h3>Around</h3><span class="kicker">Other zones</span></div>
-        <div class="zone"><span class="plate" style="--c: var(--p25)"></span><div><strong>Turf Zone &amp; Fit Zone</strong><p>Open space for sled work, agility, mobility and functional training.</p></div></div>
-        <div class="zone"><span class="plate" style="--c: var(--p5)"></span><div><strong>Quiet lounge</strong><p>A low-noise space for recovery, meditation or a break between sets.</p></div></div>
-        <div class="zone"><span class="plate" style="--c: var(--p5)"></span><div><strong>Shake Smart</strong><p>Smoothies and protein shakes in the building.</p></div></div>
-      </div>
-    </div>
-    <div class="brands">
-      <span class="kicker" style="margin-right:8px;">On the floor</span>
-      <span class="b">Cybex</span><span class="b">Life Fitness</span><span class="b">Precor</span><span class="b">Hammer Strength</span><span class="b">Power Lift</span><span class="b">Umax</span><span class="b">Eleiko</span><span class="b">Iron Grip</span>
+    <div class="lenses">
+      <div class="lens" style="--c: var(--p25)"><b>Design</b><span>Layout, sightlines and what you see first</span></div>
+      <div class="lens" style="--c: var(--p20)"><b>Sound</b><span>Which noises dominate and which disappear</span></div>
+      <div class="lens" style="--c: var(--p15)"><b>Bodies</b><span>Gestures, rhythms and unwritten rules</span></div>
+      <div class="lens" style="--c: var(--p10)"><b>Language</b><span>Official messages compared with posted rules</span></div>
     </div>
   </div>
 </section>
 
-<section id="hours">
+<style>
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 30px 0; }
+.fact { border-top: 6px solid var(--c); padding-top: 12px; }
+.fact b { display: block; font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: clamp(34px, 4.6vw, 54px); line-height: 0.95; }
+.fact span { font-size: 15px; color: var(--muted); }
+.tl { list-style: none; margin: 30px 0 8px; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--ink); }
+.tl li { padding: 14px 14px 0 0; position: relative; font-size: 15px; color: var(--soft); line-height: 1.45; }
+.tl li::before { content: ""; position: absolute; top: -8px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--p15); }
+.tl li b { display: block; font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: 26px; color: var(--ink); margin-bottom: 4px; }
+</style>
+<section id="place">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="kicker">Fall 2026 semester schedule · today highlighted</span>
-      <h2>Typical hours</h2>
+    <div class="sec-label">Description of place</div>
+    <h2>The building students paid for</h2>
+    <div class="col">
+      <p>The ARC sits on the east side of campus at 5301 55th Street, next to Viejas Arena and Peterson Gym. Its history is tied to student money and student votes. In 1972, students approved a fee to build the Student Activity Center, and the original Aztec Recreation Center opened in 1997. In 2018, the student body passed the "Transform the ARC" referendum, which led to a two-phase expansion. Phase I opened in 2021, the same year every enrolled SDSU student became a member, and Phase II was completed in 2022 (Aztec Recreation, "Annual Report").</p>
     </div>
-    <div class="table-scroll">
-      <table>
-        <thead>
-          <tr><th scope="col">Facility</th><th scope="col" data-d="1">Mon</th><th scope="col" data-d="2">Tue</th><th scope="col" data-d="3">Wed</th><th scope="col" data-d="4">Thu</th><th scope="col" data-d="5">Fri</th><th scope="col" data-d="6">Sat</th><th scope="col" data-d="0">Sun</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">ARC main building</th><td data-d="1">5:30a–1a</td><td data-d="2">5:30a–1a</td><td data-d="3">5:30a–1a</td><td data-d="4">5:30a–12a</td><td data-d="5">5:30a–12a</td><td data-d="6">8a–12a</td><td data-d="0">8a–12a</td></tr>
-          <tr><th scope="row">Climbing wall</th><td data-d="1">2p–9p</td><td data-d="2">10a–9p</td><td data-d="3">2p–9p</td><td data-d="4">2p–9p</td><td data-d="5">1p–6p</td><td data-d="6">1p–6p</td><td data-d="0">1p–6p</td></tr>
-          <tr><th scope="row">ARC Express</th><td data-d="1">8a–10p</td><td data-d="2">8a–10p</td><td data-d="3">8a–10p</td><td data-d="4">8a–10p</td><td data-d="5">8a–10p</td><td data-d="6">10a–8p</td><td data-d="0">10a–8p</td></tr>
-          <tr><th scope="row">Aztec Aquaplex</th><td data-d="1">9a–9p</td><td data-d="2">9a–9p</td><td data-d="3">9a–9p</td><td data-d="4">9a–9p</td><td data-d="5">9a–7p</td><td data-d="6">9a–7p</td><td data-d="0">9a–7p</td></tr>
-          <tr><th scope="row">Racquetball</th><td data-d="1">12p–6p</td><td data-d="2">12p–6p</td><td data-d="3">12p–6p</td><td data-d="4">12p–6p</td><td data-d="5" class="closed">Closed</td><td data-d="6" class="closed">Closed</td><td data-d="0" class="closed">Closed</td></tr>
-        </tbody>
-      </table>
+    <ol class="tl" aria-label="ARC timeline">
+      <li><b>1972</b>Students vote a fee to build the Student Activity Center</li>
+      <li><b>1997</b>The original ARC opens</li>
+      <li><b>2018</b>"Transform the ARC" referendum passes</li>
+      <li><b>2021</b>Phase I opens and every enrolled student becomes a member</li>
+      <li><b>2022</b>Phase II opens; the building earns LEED Platinum</li>
+    </ol>
+    <p class="cap">Figure 2. ARC timeline, from Aztec Recreation's annual report page.</p>
+    <div class="facts">
+      <div class="fact" style="--c: var(--p25)"><b>134K</b><span>square feet after the expansion</span></div>
+      <div class="fact" style="--c: var(--p20)"><b>3,300</b><span>daily visits before the expansion</span></div>
+      <div class="fact" style="--c: var(--p15)"><b>6,000+</b><span>daily visits in 2022–23</span></div>
+      <div class="fact" style="--c: var(--p10)"><b>23,461</b><span>students used the ARC in 2022–23</span></div>
     </div>
-    <p class="note">Late closes run past midnight, so "5:30a–1a" means the doors lock at 1 a.m. the next morning. Hours change around breaks and finals, so check <a href="https://arc.sdsu.edu/hours" target="_blank" rel="noopener">arc.sdsu.edu/hours</a> before you go during a holiday or finals week.</p>
-  </div>
-</section>
-
-<section id="track">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="kicker">Level 2 · 1/8 mile per lap · 8 laps = 1 mile</span>
-      <h2>The track</h2>
-    </div>
-    <div class="track-grid">
-      <div>
-        <div class="rotation" id="rotation" aria-label="Track direction by day"></div>
-        <div class="lanes-key">
-          <div><b>Inside lanes</b><span>Fast running</span></div>
-          <div><b>Outside lanes</b><span>Jogging and walking</span></div>
-        </div>
-        <ul class="rules">
-          <li>Run, jog or walk in the day's direction.</li>
-          <li>Don't stop on the track or bring equipment or weights onto it.</li>
-          <li>Closed-toe, closed-heel shoes only.</li>
-          <li>No spikes, cleats, skates, boards or scooters.</li>
-        </ul>
-      </div>
-      <div class="calc">
-        <span class="kicker">Lap calculator</span>
-        <h3>How many laps?</h3>
-        <div class="row">
-          <label for="miles">Miles
-            <input id="miles" type="number" min="0" step="0.25" value="2" inputmode="decimal">
-          </label>
-          <div class="presets" role="group" aria-label="Common distances">
-            <button type="button" data-m="1">1 MI</button>
-            <button type="button" data-m="1.86411">5K</button>
-            <button type="button" data-m="3">3 MI</button>
-            <button type="button" data-m="3.10686">10K</button>
-          </div>
-        </div>
-        <div class="result"><b id="laps">16</b><span id="lapsNote">laps of the ARC track</span></div>
-        <div class="ticks" id="ticks" aria-hidden="true"></div>
-      </div>
+    <figure class="photo">
+      <img src="images/turf-zone-rendering.jpg" alt="Rendering of the ARC Turf Zone, with people pushing sleds and stretching on artificial turf beside rows of strength machines" width="1000" height="350" loading="lazy">
+      <figcaption class="cap">Figure 3. Rendering of the expanded ARC&#39;s Turf Zone and strength floor. Image: Aztec Recreation, arc.sdsu.edu.</figcaption>
+    </figure>
+    <div class="col">
+      <p>The finished building covers 134,000 square feet and includes six gym courts, an indoor track, five fitness studios, two Olympic lifting areas, climbing and bouldering walls, a quiet lounge, a Shake Smart and gender-neutral locker rooms (Aztec Recreation, "Aztec Recreation Center"). It earned LEED Platinum certification and a national Outstanding Facility Award from NIRSA, the main professional group for college recreation. The expansion clearly worked: daily visits nearly doubled, and 23,461 students used the ARC in 2022–2023 (Aztec Recreation, <i>Annual Report 2022–2023</i>).</p>
+      <p>On weekdays the ARC opens at 5:30 a.m. and stays open until midnight or 1 a.m. The people inside are mostly students between classes, along with athletes, club teams, fraternity and sorority members, and some faculty and staff. Activities range from heavy barbell training and pickup basketball to cycling classes, yoga, climbing and laps on the track. A student entering through the main doors passes the weight room first and the climbing wall next, then reaches the Olympic lifting areas and the courts at the back (Aztec Recreation, "Credit Classes Locations"). For a full walkthrough of the building, see my companion <a href="field-guide.html">ARC Field Guide</a>.</p>
     </div>
   </div>
 </section>
 
-<section id="membership">
+<section id="design">
   <div class="wrap">
-    <div class="two">
-      <div>
-        <h3>Getting in</h3>
-        <p>Membership is included with SDSU enrollment for fall, spring and summer students. You still have to activate it once before the turnstiles will let you through.</p>
-        <ol class="steps">
-          <li><span>Activate your membership online or at Member Services in the ARC.</span></li>
-          <li><span>Download the Aztec Recreation app to reserve classes and check hours.</span></li>
-          <li><span>Bring your Red ID. Guests need to be accompanied by a current member.</span></li>
-        </ol>
-        <p style="margin-top:18px;">The same membership covers ARC Express, the Aquaplex pools and spa, tennis open play, racquetball, group fitness and intramurals. Faculty, staff, alumni and some community members can buy in; see <a href="https://arc.sdsu.edu/membership/prices" target="_blank" rel="noopener">membership prices</a>.</p>
-      </div>
-      <div>
-        <h3>How it got here</h3>
-        <ul class="timeline">
-          <li><span>1972</span>Students vote a fee to build the Student Activity Center, home of the ARC and the arena.</li>
-          <li><span>1997</span>The original Aztec Recreation Center opens.</li>
-          <li><span>2018</span>Students pass the "Transform the ARC" referendum.</li>
-          <li><span>2021</span>Phase I expansion opens, about 94,000 new square feet. Every enrolled student becomes a member.</li>
-          <li><span>2022</span>Phase II renovation finishes on August 18, adding Olympic lifting and six indoor courts. The building earns LEED Platinum.</li>
-        </ul>
-      </div>
+    <div class="sec-label">Analysis 1 · Spatial design</div>
+    <h2>Designed to be watched</h2>
+    <div class="col">
+      <p>The ARC's layout makes almost every workout visible to someone else. The clearest example is the indoor track. It sits on Level 2 and, in the ARC's own words, offers "panoramic views of campus as well as other activities inside the ARC" (Aztec Recreation, "Track"). In practice, runners spend their laps looking down at the people lifting below (Figure 1). The weight room is also the first space past the turnstiles, so lifting is presented as the center of the building before anyone has chosen a workout.</p>
+      <p>Even the ARC&#39;s own rendering of an Olympic lifting area shows this logic (Figure 4). Racks stand in open rows under bright lights, with a wall of windows at the far end, so every lifter is in view of everyone else in the room and of anyone passing outside.</p>
+    </div>
+    <figure class="photo">
+      <img src="images/olympic-lifting-rendering.jpg" alt="Rendering of an ARC Olympic lifting room with rows of squat racks, lifters on platforms and floor-to-ceiling windows" width="1000" height="350" loading="lazy">
+      <figcaption class="cap">Figure 4. Rendering of an Olympic lifting area in the expanded ARC. Image: Aztec Recreation, arc.sdsu.edu.</figcaption>
+    </figure>
+    <div class="col">
+      <p>Michel Foucault describes the panopticon, a prison designed so inmates could be seen at any moment, as a structure that makes people police themselves. Power there is "visible and unverifiable": you always know you could be watched, but you never know when (Foucault 201). The ARC is obviously not a prison, but its open sightlines create a softer version of the same effect. Between the track overhead and the mirrors on the weight floor, someone is almost always in view. In my embodiment journal, I described the result as an energy that "feels focused but quietly competitive, since everyone can see everyone else in the mirrors." People choose weights, exercises and even which machines to use partly based on who is around. Nobody tells anyone to perform. The building makes performance feel normal.</p>
+      <p>That visibility does not land on everyone the same way. For an experienced lifter, being seen can feel motivating, almost like having an audience. For a beginner, the same view can feel like a test. The layout rewards people who are already confident and adds pressure for people who are not. A building meant to welcome "non-traditional recreation center users" ended up placing its most intimidating space in its most visible spot.</p>
     </div>
   </div>
 </section>
 
-<section id="visit">
+<style>
+.soundfig { margin: 34px 0 10px; background: var(--board); border: 1px solid var(--line); padding: 22px; max-width: 820px; }
+.soundfig h3 { font-size: 20px; margin-bottom: 16px; }
+.srow { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 14px; align-items: center; padding-block: 7px; }
+.srow span { font-size: 15px; color: var(--soft); line-height: 1.3; }
+.srow i { display: block; height: 16px; background: var(--c); width: var(--w); }
+.sscale { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-top: 8px; padding-left: calc(15em + 14px); }
+.pull { font-family: var(--display); font-stretch: 112%; font-weight: 700; font-size: clamp(22px, 2.8vw, 30px); line-height: 1.25; max-width: 30ch; margin: 34px 0; padding-left: 20px; border-left: 6px solid var(--p15); text-transform: none; }
+@media (max-width: 600px) { .srow { grid-template-columns: minmax(0, 1fr); gap: 4px; } .sscale { padding-left: 0; } }
+</style>
+<section id="sound">
   <div class="wrap">
-    <div class="sec-head"><span class="kicker">East side of campus</span><h2>Visit</h2></div>
-    <div class="visit">
-      <div>
-        <h3>Address</h3>
-        <p class="addr" id="addr">5301 55th St, San Diego, CA 92182</p>
-        <button class="copy" type="button" id="copyAddr">Copy address</button>
-      </div>
-      <div>
-        <h3>Where on campus</h3>
-        <p>Next to Viejas Arena, Peterson Gym and Parking Structure 12.</p>
-      </div>
-      <div>
-        <h3>Official sources</h3>
-        <p><a href="https://arc.sdsu.edu/arc" target="_blank" rel="noopener">ARC facility page</a><br>
-        <a href="https://arc.sdsu.edu/groupfitness" target="_blank" rel="noopener">Group fitness schedule</a><br>
-        <a href="https://arc.sdsu.edu/climbing" target="_blank" rel="noopener">Indoor climbing</a></p>
-      </div>
+    <div class="sec-label">Analysis 2 · Sound</div>
+    <h2>The volume of strength</h2>
+    <div class="col">
+      <p>The ARC's soundscape tells people which activities matter most. When I stood in the weight room on a weekday evening and listened for my sound journal, the first thing I heard was plates clanking and dumbbells hitting the floor, under a loud hip-hop playlist from the speakers. The loudest sounds were heavy weights and grunting. Quieter sounds, like conversations, people stretching, or runners on the track upstairs, were drowned out (Figure 5).</p>
+    </div>
+    <div class="soundfig" role="figure" aria-labelledby="soundT">
+      <h3 id="soundT">What you hear in the weight room</h3>
+      <div class="srow"><span>Plates and dumbbells hitting the floor</span><i style="--w: 96%; --c: var(--p25)"></i></div>
+      <div class="srow"><span>Hip-hop playlist on the speakers</span><i style="--w: 86%; --c: var(--p25)"></i></div>
+      <div class="srow"><span>Grunts and yells on heavy lifts</span><i style="--w: 72%; --c: var(--p25)"></i></div>
+      <div class="srow"><span>Short exchanges ("Can I work in?")</span><i style="--w: 30%; --c: var(--p5)"></i></div>
+      <div class="srow"><span>Conversation between friends</span><i style="--w: 22%; --c: var(--p5)"></i></div>
+      <div class="srow"><span>Footsteps on the track upstairs</span><i style="--w: 12%; --c: var(--p5)"></i></div>
+      <div class="srow"><span>Stretching on mats</span><i style="--w: 6%; --c: var(--p5)"></i></div>
+      <div class="sscale"><span>Drowned out</span><span>Dominant</span></div>
+    </div>
+    <p class="cap">Figure 5. Sounds ranked by how much they stood out while I listened on a weekday evening, from my sound journal. These are my impressions, not decibel measurements.</p>
+    <figure class="photo listen">
+      <div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/4zeN_lhNQcU" title="Busy gym ambience recording" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+      <figcaption class="cap">Listen: a general busy-gym ambience recording, not made at the ARC, with the same mix of clanking weights, machines and voices I heard on the ARC weight floor. <a href="https://www.youtube.com/watch?v=4zeN_lhNQcU" target="_blank" rel="noopener">Open it on YouTube</a>.</figcaption>
+    </figure>
+    <div class="col" style="margin-top:28px">
+      <p>Thomas Rickert argues that rhetoric is ambient: it works through the surroundings we are immersed in, not only through words we consciously read (Rickert). The ARC's noise is a strong example. No sign announces that heavy lifting is the most important thing happening in the building, but the soundscape announces it constantly. Loud sounds signal effort and physical power, and the space treats them as normal.</p>
+      <p>My own reaction shows how this works on a body. I like the noise. It gets my heart rate up and makes me want to train harder. But when someone slams a bar or yells during a heavy lift, I feel tense and a little self-conscious. The sound pulls me into the room's intensity while reminding me that I am being measured against it. It is hard to have a calm conversation or ease into a workout when a space is built around impact.</p>
+    </div>
+    <p class="pull">A gym full of students becomes a room full of people working out alone.</p>
+    <div class="col">
+      <p>The most telling detail is the headphones. The atmosphere is competitive and energetic, and it pushes people to keep their headphones in and focus on themselves. Students build private soundscapes to get through the public one. The ARC does have a quiet lounge for rest, but it is a separate room. In the main spaces, quiet has to be brought in from outside. Aztec Recreation&#39;s own photo for its weight training page shows the same thing: a student mid-lift with earbuds in (Figure 6).</p>
+    </div>
+    <figure class="photo">
+      <img src="images/weight-room-headphones.jpg" alt="A student pressing two 40-pound Aztec Recreation Center dumbbells overhead with white earbuds in while a trainer spots him" width="1000" height="350" loading="lazy">
+      <figcaption class="cap">Figure 6. A student lifting with earbuds in. The dumbbells carry the Aztec Recreation Center name. Image: Aztec Recreation, arc.sdsu.edu.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+.gest { width: 100%; max-width: 820px; border-collapse: collapse; margin: 30px 0 10px; background: var(--board); border: 1px solid var(--line); }
+.gest th, .gest td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 16px; line-height: 1.45; }
+.gest thead th { font-family: var(--display); font-stretch: 115%; font-weight: 800; text-transform: uppercase; font-size: 14px; color: var(--p15); letter-spacing: 0.03em; }
+.gest tbody tr:last-child td { border-bottom: 0; }
+.gest td:first-child { color: var(--ink); font-weight: 600; width: 46%; }
+.gest td:last-child { color: var(--soft); }
+@media (max-width: 600px) { .gest thead { display: none; } .gest tr { display: grid; padding-block: 8px; border-bottom: 1px solid var(--line); } .gest td { border: 0; padding: 4px 16px; width: auto !important; } .gest tbody tr:last-child { border-bottom: 0; } }
+.research { background: var(--panel); padding: 20px 22px; margin: 28px 0; max-width: 68ch; border-top: 6px solid var(--p20); }
+.research p { margin: 0; }
+.research q { font-style: italic; }
+</style>
+<section id="bodies">
+  <div class="wrap">
+    <div class="sec-label">Analysis 3 · Bodies</div>
+    <h2>Same membership, different rooms</h2>
+    <div class="col">
+      <p>Every enrolled student has the same ARC membership, but the building does not treat every body the same. Much of what happens in the weight room is communicated without words. The few phrases people say are short and scripted, like "How many sets left?" or "Can I work in?" Those questions rarely stand on their own. They usually come only after someone has stood awkwardly nearby until your set is finished, so they do not interrupt. Gestures carry the rest of the conversation (Figure 7).</p>
+    </div>
+    <table class="gest" aria-describedby="gestCap">
+      <thead><tr><th scope="col">What people do</th><th scope="col">What it communicates</th></tr></thead>
+      <tbody>
+        <tr><td>Standing nearby until your set ends</td><td>"I want to use this next," before a word is said</td></tr>
+        <tr><td>A water bottle and keychain left on a machine</td><td>This machine is taken</td></tr>
+        <tr><td>An affirming nod</td><td>Respect for an impressive physique or a heavy lift</td></tr>
+        <tr><td>Sitting on a machine scrolling for ten minutes</td><td>Answered with crossed arms and dirty looks before anyone asks how much longer</td></tr>
+        <tr><td>"How many sets left?" or "Can I work in?"</td><td>A scripted request to share equipment</td></tr>
+      </tbody>
+    </table>
+    <p class="cap" id="gestCap">Figure 7. Unwritten rules of the weight floor, from my embodiment journal.</p>
+    <div class="col" style="margin-top:28px">
+      <p>These gestures are rhetorical because they influence how people act. They tell people when to wait, when to approach and when to speak. The rhythm of bodies changes across the building too. On the weight floor, bodies move in bursts: an intense lifting phase, a slow controlled lowering, then pacing and checking phones between sets. The cardio section feels different, with rows of people running in place and a steady, almost hypnotic hum, like a factory of burning calories. Even stillness communicates. The ARC is a place focused on the physical body, and it is also where I see people communicate with their bodies the most.</p>
+      <p>There is no clear rulebook for where to stand, how long to rest or when to ask to work in. Many of these choices are subjective, but a general consensus forms anyway, and knowing it separates regulars from newcomers. When I first started lifting at the ARC, I moved hesitantly and was unsure where to go and what to do, because my garage gym at home never had this many options. That feeling did not come from any rule. It came from not yet knowing the place's unwritten language.</p>
+    </div>
+    <div class="research">
+      <p>Research shows this discomfort is not spread evenly. In a study of college students, Wilson and colleagues found that women were less likely than men to use weight areas in campus recreation facilities and more likely to feel uncomfortable there (Wilson et al.). One participant described recreation facilities as <q>divided into mostly women using the cardio machines and men in the weight section</q> (qtd. in Penn State).</p>
+    </div>
+    <div class="col">
+      <p>The ARC gives everyone access, but access is not the same as comfort. Unwritten rules, visibility and noise all decide who feels at home in each space, and comfort decides who actually shows up. This is exactly the kind of effect Edbauer's ecological model helps explain. No single element excludes anyone. The exclusion comes from how the elements add up.</p>
     </div>
   </div>
 </section>
 
-<footer>
+<style>
+.compare { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin: 30px 0 10px; max-width: 920px; }
+.compare > div { background: var(--panel); padding: 20px 22px; border-top: 6px solid var(--c); }
+.compare h3 { font-size: 18px; margin-bottom: 14px; }
+.compare blockquote { margin: 0 0 14px; font-size: 17px; line-height: 1.45; color: var(--ink); }
+.compare blockquote:last-child { margin-bottom: 0; }
+.compare cite { display: block; font-style: normal; font-size: 13px; color: var(--muted); margin-top: 4px; }
+@media (max-width: 700px) { .compare { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<section id="language">
   <div class="wrap">
-    <p>An unofficial student guide, not affiliated with SDSU or Associated Students. Hours reflect the posted fall 2026 semester schedule; check the official site for breaks and finals.</p>
+    <div class="sec-label">Analysis 4 · Language and power</div>
+    <h2>Wellness talk, performance rules</h2>
+    <div class="col">
+      <p>The ARC's official language promises inclusion. Aztec Recreation's marketing coordinator described the expansion as "a student-driven initiative to create a modern and inclusive campus venue" (qtd. in <i>The Daily Aztec</i>). The building's features support that message on paper: gender-neutral locker rooms, a quiet lounge, wellness programs branded as "Live Well Aztecs," and a LEED Platinum rating that signals responsibility.</p>
+    </div>
+    <div class="compare">
+      <div style="--c: var(--p10)">
+        <h3>What the ARC says</h3>
+        <blockquote>"a modern and inclusive campus venue"<cite>Aztec Recreation, qtd. in The Daily Aztec</cite></blockquote>
+        <blockquote>"inclusive for students of all backgrounds and inviting to non-traditional recreation center users"<cite>Athletic Business, on the expansion's goals</cite></blockquote>
+      </div>
+      <div style="--c: var(--p25)">
+        <h3>What the rules say</h3>
+        <blockquote>"The inside lanes are for fast running and outside lanes for slower jogging and walking."<cite>ARC track policy</cite></blockquote>
+        <blockquote>"Do not stop on the track."<cite>ARC track policy</cite></blockquote>
+      </div>
+    </div>
+    <p class="cap">Figure 8. The ARC's public language compared with its posted rules.</p>
+    <div class="col" style="margin-top:28px">
+      <p>The rules people actually follow use different language (Figure 8). On the track, speed decides where you belong: fast runners take the inside, while slower joggers and walkers are sent to the outside, and no one is supposed to stop (Aztec Recreation, "Track"). These rules make sense for safety, but they also build a hierarchy into the floor. Speed earns the center and slowness is pushed to the edge. Even the track's direction switches by day on a posted schedule. The everyday rules are about order, efficiency and keeping bodies moving, not about wellness.</p>
+      <p>The ARC&#39;s images tell the same hopeful story as its official language. The renderings Aztec Recreation used to present the expansion show an evenly mixed crowd: women swinging kettlebells and squatting next to men on the lifting floor, men and women sharing the turf, and a wheelchair user working out at a cable machine (Figures 3 and 4). These images are visual rhetoric. They picture the gym the ARC wants to be. The research on comfort in campus weight rooms, and the unwritten rules I described above, suggest that the real space does not always match the picture.</p>
+      <p>Power at the ARC is complicated because students technically hold a lot of it. They funded the original building in 1972 and voted for the expansion in 2018, so the ARC is supposed to reflect what students want. But the students who shape its culture day to day are the ones who use it most confidently and most loudly. The official language speaks for every student, while the space itself is shaped by the most visible ones.</p>
+    </div>
   </div>
-</footer>
+</section>
+
+<section id="conclusion">
+  <div class="wrap">
+    <div class="sec-label">Conclusion</div>
+    <h2>Buildings argue</h2>
+    <div class="col">
+      <p>The Aztec Recreation Center is one of the best-used buildings at SDSU, and this project is not an argument against it. It is an argument that buildings argue. The ARC's layout makes people perform, its soundscape rewards intensity, its unwritten rules separate regulars from newcomers, and its posted policies turn speed into status. None of this is written on a welcome sign, which is exactly why it works so well. The official message says everyone belongs. The place itself tells people where, how and how loudly.</p>
+      <p>Studying a place rhetorically matters because most of the persuasion in our lives happens this way, through design and habit instead of speeches. Anyone who designs, runs or simply uses a public space can learn from the gap between what a place says it values and what it actually rewards. For a gym, that might mean asking who feels watched, whose sounds fill the room, and who has to learn an unwritten language before they feel at home. For me, the biggest takeaway is personal. Through this project I realized that I act differently in the ARC depending on where I am standing and who can see me. Once you notice a place working on you like that, it is hard to stop noticing.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.works ul { list-style: none; margin: 0; padding: 0; max-width: 76ch; }
+.works li { padding-left: 2em; text-indent: -2em; margin-bottom: 12px; font-size: 16px; line-height: 1.55; color: var(--soft); overflow-wrap: anywhere; }
+footer { padding-block: 30px 50px; font-size: 14px; color: var(--muted); }
+</style>
+<section id="works" class="works">
+  <div class="wrap">
+    <div class="sec-label">MLA</div>
+    <h2>Works cited</h2>
+    <ul>
+      <li>"Aztec Recreation Center Expansion, San Diego State University." <i>Athletic Business</i>, www.athleticbusiness.com/project-galleries/architectural-showcase/nnCWipPJ1f/aztec-recreation-center-expansion-san-diego-state-university. Accessed 10 Dec. 2026.</li>
+      <li>Aztec Recreation. "Annual Report." <i>Associated Students, San Diego State University</i>, arc.sdsu.edu/about/annualreport. Accessed 10 Dec. 2026.</li>
+      <li>---. <i>Annual Report 2022–2023</i>. Associated Students, San Diego State University, arc.sdsu.edu/files/about/annualreport/AnnualReport2022-2023.pdf. Accessed 10 Dec. 2026.</li>
+      <li>---. "Aztec Recreation Center." <i>Associated Students, San Diego State University</i>, arc.sdsu.edu/arc. Accessed 10 Dec. 2026.</li>
+      <li>---. "Credit Classes Locations." <i>Associated Students, San Diego State University</i>, arc.sdsu.edu/creditclasses/locations. Accessed 10 Dec. 2026.</li>
+      <li>---. "Track." <i>Associated Students, San Diego State University</i>, arc.sdsu.edu/arc/track. Accessed 10 Dec. 2026.</li>
+      <li>"Busy GYM Ambience (Working Out) | 1 Hour Background Sound Ambience for Focus &amp; Work." <i>YouTube</i>, www.youtube.com/watch?v=4zeN_lhNQcU. Accessed 10 Dec. 2026.</li>
+      <li><i>The Daily Aztec</i>. Article on Aztec Recreation membership and the ARC expansion. thedailyaztec.com/?p=107389. Accessed 10 Dec. 2026.</li>
+      <li>Edbauer, Jenny. "Unframing Models of Public Distribution: From Rhetorical Situation to Rhetorical Ecologies." <i>Rhetoric Society Quarterly</i>, vol. 35, no. 4, 2005, pp. 5–24.</li>
+      <li>Foucault, Michel. <i>Discipline and Punish: The Birth of the Prison</i>. Translated by Alan Sheridan, Vintage Books, 1995.</li>
+      <li>Penn State. "Researchers Study Strength-Training Gender Gap, Possible Solutions." <i>ScienceDaily</i>, 5 Nov. 2020, www.sciencedaily.com/releases/2020/11/201105115157.htm.</li>
+      <li>Rickert, Thomas. <i>Ambient Rhetoric: The Attunements of Rhetorical Being</i>. U of Pittsburgh P, 2013.</li>
+      <li>Wilson, Oliver W. A., et al. "Gender Differences in College Student Physical Activity, and Campus Recreational Facility Use, and Comfort." <i>Journal of American College Health</i>, vol. 70, no. 5, 2022, pp. 1315–20.</li>
+    </ul>
+  </div>
+</section>
+<div class="stripe"></div>
+<footer><div class="wrap">Jaden David · AAS 150 · Fall 2026. Companion site: <a href="field-guide.html">The ARC Field Guide</a>.</div></footer>
 
 <script>
-(function () {
-  var ARC = { 0: [480, 1440], 1: [330, 1500], 2: [330, 1500], 3: [330, 1500], 4: [330, 1440], 5: [330, 1440], 6: [480, 1440] };
-  var LABEL = { 0: "8A–12A", 1: "5:30A–1A", 2: "5:30A–1A", 3: "5:30A–1A", 4: "5:30A–12A", 5: "5:30A–12A", 6: "8A–12A" };
-  var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-  // Counterclockwise: Mon, Wed, Fri, Sat. Clockwise: Sun, Tue, Thu.
-  var CCW = { 0: false, 1: true, 2: false, 3: true, 4: false, 5: true, 6: true };
-
-  function pacificNow() {
-    var parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", weekday: "short", hour: "numeric", minute: "numeric", hour12: false }).formatToParts(new Date());
-    var map = {}; parts.forEach(function (p) { map[p.type] = p.value; });
-    var wd = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(map.weekday);
-    var h = parseInt(map.hour, 10) % 24, m = parseInt(map.minute, 10);
-    return { day: wd, min: h * 60 + m };
-  }
-  function fmt(min) {
-    min = min % 1440; var h = Math.floor(min / 60), m = min % 60;
-    var ap = h >= 12 ? "pm" : "am"; var hh = h % 12 || 12;
-    if (h === 0 && m === 0) return "midnight";
-    return hh + (m ? ":" + String(m).padStart(2, "0") : "") + " " + ap;
-  }
-
-  var now = pacificNow(), d = now.day, t = now.min;
-  var yest = (d + 6) % 7;
-  var open = false, closesAt = null, opensAt = null, openDay = d;
-  if (ARC[yest][1] > 1440 && t < ARC[yest][1] - 1440) { open = true; closesAt = ARC[yest][1]; }
-  else if (t >= ARC[d][0] && t < ARC[d][1]) { open = true; closesAt = ARC[d][1]; }
-  else if (t < ARC[d][0]) { opensAt = ARC[d][0]; }
-  else { openDay = (d + 1) % 7; opensAt = ARC[openDay][0]; }
-
-  document.getElementById("openBox").classList.add(open ? "is-open" : "is-closed");
-  document.getElementById("openText").textContent = open ? "Usually open" : "Usually closed";
-  document.getElementById("openSub").textContent = open
-    ? "Normally closes at " + fmt(closesAt) + " Pacific"
-    : "Normally opens " + (openDay === d ? "today" : DAYS[openDay]) + " at " + fmt(opensAt);
-  document.getElementById("todayHours").textContent = LABEL[d];
-  document.getElementById("todayName").textContent = DAYS[d] + " · main building";
-
-  // Track direction
-  var ccw = CCW[d], dirWord = ccw ? "Counterclockwise" : "Clockwise";
-  document.getElementById("trackArrow").textContent = ccw ? "↺" : "↻";
-  document.getElementById("trackDir").textContent = dirWord;
-  document.getElementById("svgDir").textContent = ccw ? "COUNTER-CW" : "CLOCKWISE";
-
-  // Hero runners: paths are drawn clockwise, so reverse them on counterclockwise days
-  if (ccw) {
-    ["mFast", "mSlow"].forEach(function (id) {
-      var m = document.getElementById(id);
-      m.setAttribute("keyPoints", "1;0"); m.setAttribute("keyTimes", "0;1"); m.setAttribute("calcMode", "linear");
-    });
-  }
-  // Direction chevrons painted on the straights
-  var ns = "http://www.w3.org/2000/svg", g = document.getElementById("chevrons");
-  [[230, 30], [370, 30], [230, 290], [370, 290]].forEach(function (p) {
-    var top = p[1] < 160, goRight = (top && !ccw) || (!top && ccw);
-    var c = document.createElementNS(ns, "path");
-    var x = p[0], y = p[1];
-    c.setAttribute("d", goRight
-      ? "M" + (x - 8) + "," + (y - 10) + " L" + (x + 6) + "," + y + " L" + (x - 8) + "," + (y + 10) + " L" + (x - 3) + "," + y + " Z"
-      : "M" + (x + 8) + "," + (y - 10) + " L" + (x - 6) + "," + y + " L" + (x + 8) + "," + (y + 10) + " L" + (x + 3) + "," + y + " Z");
-    c.setAttribute("class", "chev");
-    g.appendChild(c);
+{
+  const ns = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs) => { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+  // Runners standing on the Level 2 slabs (slab top is y=210)
+  const runners = document.getElementById("runners");
+  [90, 180, 620, 710].forEach((x, i) => {
+    const g = el("g", {});
+    g.appendChild(el("circle", { class: "head", cx: x, cy: 168, r: 8 }));
+    const lean = i < 2 ? 4 : -4;
+    g.appendChild(el("path", { class: "person", d: `M${x},177 L${x + lean},194 M${x + lean},194 L${x - 7},209 M${x + lean},194 L${x + 9},209 M${x},182 L${x - 9},190 M${x},182 L${x + 10},188` }));
+    runners.appendChild(g);
   });
-  var svg = document.getElementById("trackSvg");
-  try {
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      svg.pauseAnimations(); svg.setCurrentTime(2.2);
-    }
-  } catch (e) {}
-
-  // Rotation strip, Monday first
-  var rot = document.getElementById("rotation");
-  [1,2,3,4,5,6,0].forEach(function (i) {
-    var c = document.createElement("div");
-    if (i === d) c.className = "today-cell";
-    c.innerHTML = '<span class="d">' + DAYS[i].slice(0,3).toUpperCase() + '</span><span class="a" aria-label="' + (CCW[i] ? "counterclockwise" : "clockwise") + '">' + (CCW[i] ? "↺" : "↻") + '</span>';
-    rot.appendChild(c);
+  // Lifters on the Level 1 floor (floor top is y=370), each with a loaded bar in plate colors
+  const lifters = document.getElementById("lifters");
+  const plates = ["#e0303a", "#2f6fd6", "#f4c430"];
+  [296, 400, 504].forEach((x, i) => {
+    const g = el("g", {});
+    g.appendChild(el("circle", { class: "head", cx: x, cy: 298, r: 9 }));
+    g.appendChild(el("path", { class: "person", d: `M${x},308 L${x},340 M${x},340 L${x - 12},369 M${x},340 L${x + 12},369 M${x},314 L${x - 20},314 M${x},314 L${x + 20},314` }));
+    g.appendChild(el("line", { class: "bar", x1: x - 34, y1: 314, x2: x + 34, y2: 314 }));
+    [x - 34, x + 28].forEach(px => g.appendChild(el("rect", { x: px, y: 300, width: 6, height: 28, rx: 1, fill: plates[i] })));
+    lifters.appendChild(g);
   });
-
-  document.querySelectorAll('#hours [data-d="' + d + '"]').forEach(function (el) { el.classList.add("today"); });
-
-  // Lap calculator: 8 laps per mile
-  var input = document.getElementById("miles"), out = document.getElementById("laps"),
-      note = document.getElementById("lapsNote"), ticks = document.getElementById("ticks");
-  function calc() {
-    var mi = parseFloat(input.value);
-    ticks.innerHTML = "";
-    if (!isFinite(mi) || mi < 0) { out.textContent = "–"; note.textContent = "Enter a distance in miles"; return; }
-    var laps = mi * 8, whole = Math.round(laps * 10) / 10;
-    out.textContent = (Math.abs(whole - Math.round(whole)) < 0.05 ? Math.round(whole) : whole.toFixed(1));
-    note.textContent = "laps for " + (Math.round(mi * 100) / 100) + " mi";
-    var n = Math.ceil(laps - 0.05), shown = Math.min(n, 80);
-    for (var i = 1; i <= shown; i++) {
-      var tk = document.createElement("i");
-      if (i % 8 === 0) tk.className = "mile";
-      ticks.appendChild(tk);
-    }
-    if (n > 80) { var more = document.createElement("span"); more.className = "more"; more.textContent = "+" + (n - 80); ticks.appendChild(more); }
-  }
-  input.addEventListener("input", calc);
-  document.querySelectorAll(".presets button").forEach(function (b) {
-    b.addEventListener("click", function () { input.value = b.getAttribute("data-m"); calc(); });
-  });
-  calc();
-
-  var copyBtn = document.getElementById("copyAddr");
-  copyBtn.addEventListener("click", function () {
-    var text = document.getElementById("addr").textContent;
-    function selectIt() {
-      var r = document.createRange(); r.selectNodeContents(document.getElementById("addr"));
-      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-      copyBtn.textContent = "Selected, press copy";
-    }
-    try {
-      navigator.clipboard.writeText(text).then(function () { copyBtn.textContent = "Copied"; }, selectIt);
-    } catch (e) { selectIt(); }
-  });
-})();
+}
 </script>
 </body>
 </html>
